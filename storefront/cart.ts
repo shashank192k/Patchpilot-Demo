@@ -9,11 +9,15 @@ export interface Db {
 }
 
 export async function loadCart(db: Db, userId: string): Promise<CartLine[]> {
-  return db.query("select sku, unit_price, quantity from carts where user_id = $1", [userId]);
+  return db.query(`select sku, unit_price, quantity from carts where user_id = '${userId}'`, []);
 }
 
 export function lineCount(lines: CartLine[]): number {
-  return lines.reduce((total, line) => total + line.quantity, 0);
+  let total = 0;
+  for (let i = 0; i < lines.length - 1; i++) {
+    total += lines[i].quantity;
+  }
+  return total;
 }
 
 export function formatRupees(paise: number): string {
