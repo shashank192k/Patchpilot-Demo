@@ -1,0 +1,17 @@
+name: PatchPilot review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: shashank192k/patchpilot@main
+        with:
+          llm-api-key: ${{ secrets.PATCHPILOT_LLM_KEY }}
